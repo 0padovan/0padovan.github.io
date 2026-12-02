@@ -23,3 +23,6 @@ O PDF publicado (`assets/CV-Gustavo-Padovan.pdf`) é gerado a partir de `cv-font
 ```
 & "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" --headless=new --no-pdf-header-footer "--print-to-pdf=$PWD\assets\CV-Gustavo-Padovan.pdf" "$PWD\cv-fonte\cv.html"
 ```
+
+## Cache do navegador
+O GitHub Pages deixa os arquivos em cache por 10 minutos. Para o navegador não misturar HTML novo com CSS/JS antigos, os links no `index.html` levam uma versão (`style.css?v=...`, `main.js?v=...`). **A cada mudança no CSS ou JS, troque esse número.**

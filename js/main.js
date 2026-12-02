@@ -102,12 +102,15 @@ if (depth && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   let mx = 0, my = 0, queued = false;
   const paint = () => {
     queued = false;
-    const p = Math.min(Math.max(scrollY / innerHeight, 0), 1.2);
-    const k = innerWidth < 640 ? 0.6 : 1;
-    depth.style.setProperty('--bx', `${(-mx * 10 * k).toFixed(1)}px`);
-    depth.style.setProperty('--by', `${((p * 50 - my * 12) * k).toFixed(1)}px`);
+    const p = Math.min(Math.max(scrollY / (innerHeight * 0.8), 0), 1);
+    const k = innerWidth < 640 ? 0.7 : 1;
+    // cenário: desce e aproxima; pessoa: sobe e cresce um pouco (efeito "dolly")
+    depth.style.setProperty('--bx', `${(-mx * 12 * k).toFixed(1)}px`);
+    depth.style.setProperty('--by', `${((p * 60 - my * 10) * k).toFixed(1)}px`);
+    depth.style.setProperty('--bs', (1.3 + p * 0.06).toFixed(3));
     depth.style.setProperty('--fx', `${(mx * 8 * k).toFixed(1)}px`);
-    depth.style.setProperty('--fy', `${((p * 8 + Math.max(my, 0) * 5) * k).toFixed(1)}px`);
+    depth.style.setProperty('--fy', `${((-p * 14 + my * 4) * k).toFixed(1)}px`);
+    depth.style.setProperty('--fs', (1 + p * 0.06).toFixed(3));
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
   addEventListener('scroll', queue, { passive: true });
