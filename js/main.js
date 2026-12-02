@@ -38,8 +38,8 @@ const bg = $('#bg');
 const BLOBS = matchMedia('(max-width: 640px)').matches ? 5 : 7;
 for (let i = 0; i < BLOBS; i++) bg.insertBefore(document.createElement('span'), bg.firstChild).className = 'blob';
 
-function paintBackground() {
-  const palette = pick(PALETTES);
+// 1ª pintura sempre com a paleta "floresta" (verde); o botão de sortear volta a ser aleatório
+function paintBackground(palette = pick(PALETTES)) {
   $$('.blob', bg).forEach((b, i) => {
     const c1 = palette[i % palette.length];
     const c2 = palette[(i + 2) % palette.length];
@@ -57,10 +57,10 @@ function paintBackground() {
     Object.entries(props).forEach(([k, v]) => b.style.setProperty(k, v));
   });
 }
-paintBackground();
+paintBackground(PALETTES[2]);
 
 $('#shuffle').addEventListener('click', (e) => {
-  paintBackground();
+  paintBackground(pick(PALETTES));
   e.currentTarget.classList.remove('spin');
   void e.currentTarget.offsetWidth; // reinicia a animação
   e.currentTarget.classList.add('spin');
