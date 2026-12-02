@@ -26,3 +26,4 @@ O PDF publicado (`assets/CV-Gustavo-Padovan.pdf`) é gerado a partir de `cv-font
 
 ## Cache do navegador
 O GitHub Pages deixa os arquivos em cache por 10 minutos. Para o navegador não misturar HTML novo com CSS/JS antigos, os links no `index.html` levam uma versão (`style.css?v=...`, `main.js?v=...`). **A cada mudança no CSS ou JS, troque esse número.**
+A versão em inglês vem de `cv-fonte/cv-en.html` e é gerada em `assets/CV-Gustavo-Padovan-EN.pdf` (mesmo comando, trocando os nomes).
