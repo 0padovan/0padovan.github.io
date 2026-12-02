@@ -2,6 +2,68 @@ document.documentElement.classList.add('js');
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+/* ---------- Fundo aleatório ----------
+   Cada visita sorteia uma paleta e a posição, o tamanho e o ritmo de cada bolha.
+   O vidro (backdrop-filter) desfoca esse fundo e dá o efeito "liquid glass". */
+const PALETTES = [
+  ['#2dd4bf', '#38bdf8', '#a78bfa', '#f0abfc', '#5eead4'], // lagoa
+  ['#fb7185', '#f59e0b', '#fde047', '#f472b6', '#fdba74'], // pôr do sol
+  ['#34d399', '#a3e635', '#22d3ee', '#4ade80', '#bef264'], // floresta
+  ['#818cf8', '#c084fc', '#60a5fa', '#e879f9', '#93c5fd'], // aurora
+  ['#14b8a6', '#f97316', '#0ea5e9', '#facc15', '#ec4899'], // vibrante
+];
+const bg = $('#bg');
+const BLOBS = matchMedia('(max-width: 640px)').matches ? 5 : 7;
+for (let i = 0; i < BLOBS; i++) bg.insertBefore(document.createElement('span'), bg.firstChild).className = 'blob';
+
+function paintBackground() {
+  const palette = pick(PALETTES);
+  $$('.blob', bg).forEach((b, i) => {
+    const c1 = palette[i % palette.length];
+    const c2 = palette[(i + 2) % palette.length];
+    const props = {
+      '--x': `${rand(-5, 105)}%`,
+      '--y': `${rand(-5, 105)}%`,
+      '--s': `${rand(38, 70)}vmax`,
+      '--c1': c1,
+      '--c2': `${c2}aa`,
+      '--d': `${rand(18, 34)}s`,
+      '--delay': `${rand(-30, 0)}s`,
+      '--dx': `${rand(6, 16)}vw`,
+      '--dy': `${rand(6, 16)}vh`,
+    };
+    Object.entries(props).forEach(([k, v]) => b.style.setProperty(k, v));
+  });
+}
+paintBackground();
+
+$('#shuffle').addEventListener('click', (e) => {
+  paintBackground();
+  e.currentTarget.classList.remove('spin');
+  void e.currentTarget.offsetWidth; // reinicia a animação
+  e.currentTarget.classList.add('spin');
+});
+
+/* ---------- Reflexo do vidro segue o ponteiro (só com mouse) ---------- */
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let raf = 0, last;
+  addEventListener('pointermove', (e) => {
+    last = e;
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      $$('.glass').forEach((g) => {
+        const r = g.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        g.style.setProperty('--mx', `${last.clientX - r.left}px`);
+        g.style.setProperty('--my', `${last.clientY - r.top}px`);
+      });
+    });
+  }, { passive: true });
+}
 
 /* ---------- Tema claro/escuro ---------- */
 $('#theme-toggle').addEventListener('click', () => {
@@ -10,24 +72,6 @@ $('#theme-toggle').addEventListener('click', () => {
   root.dataset.theme = next;
   try { localStorage.setItem('theme', next); } catch (e) {}
 });
-
-/* ---------- Menu mobile ---------- */
-const menu = $('#menu');
-const burger = $('#menu-toggle');
-const setMenu = (open) => {
-  menu.classList.toggle('is-open', open);
-  burger.setAttribute('aria-expanded', open);
-  burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-};
-burger.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
-$$('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
-document.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
-
-/* ---------- Borda da navegação ao rolar ---------- */
-const nav = $('.nav');
-const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 8);
-addEventListener('scroll', onScroll, { passive: true });
-onScroll();
 
 /* ---------- Animação de entrada ---------- */
 const revealObs = new IntersectionObserver((entries) => {
@@ -39,20 +83,25 @@ const revealObs = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-$$('.reveal').forEach((el, i) => {
-  // pequeno atraso em sequência para elementos irmãos (efeito cascata)
-  const siblings = $$('.reveal', el.parentElement);
-  el.style.transitionDelay = `${Math.min(siblings.indexOf(el), 4) * 70}ms`;
+$$('.reveal').forEach((el) => {
+  const siblings = $$(':scope > .reveal', el.parentElement);
+  el.style.transitionDelay = `${Math.min(Math.max(siblings.indexOf(el), 0), 4) * 70}ms`;
   revealObs.observe(el);
 });
 
-/* ---------- Link ativo no menu ---------- */
-const links = $$('.nav__menu a');
+/* ---------- Aba ativa no menu (e rolagem da aba para a vista no celular) ---------- */
+const menu = $('#menu');
+const links = $$('a', menu);
 const sectionObs = new IntersectionObserver((entries) => {
   entries.forEach((en) => {
-    if (en.isIntersecting) {
-      links.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === `#${en.target.id}`));
-    }
+    if (!en.isIntersecting) return;
+    links.forEach((l) => {
+      const on = l.getAttribute('href') === `#${en.target.id}`;
+      l.classList.toggle('is-active', on);
+      if (on && menu.scrollWidth > menu.clientWidth) {
+        menu.scrollTo({ left: l.offsetLeft - 12, behavior: 'smooth' });
+      }
+    });
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
 $$('main section[id]').forEach((s) => sectionObs.observe(s));
@@ -65,7 +114,6 @@ copyBtn.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(email);
   } catch {
-    // fallback para navegadores sem Clipboard API
     const ta = Object.assign(document.createElement('textarea'), { value: email });
     document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
   }
@@ -80,5 +128,11 @@ copyBtn.addEventListener('click', async () => {
   }, 2200);
 });
 
-/* ---------- Ano no rodapé ---------- */
+/* ---------- Rodapé: ano e "atualizado em" ---------- */
 $('#year').textContent = new Date().getFullYear();
+const mod = new Date(document.lastModified);
+if (!isNaN(mod) && mod.getFullYear() >= 2026) {
+  const el = $('#updated');
+  el.dateTime = mod.toISOString().slice(0, 10);
+  el.textContent = mod.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+}

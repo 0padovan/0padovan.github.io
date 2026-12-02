@@ -25,7 +25,9 @@
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="nav" id="topo">
+  <div class="bg" id="bg" aria-hidden="true"></div>
+
+  <header class="nav glass" id="topo">
     <div class="container nav__inner">
       <a class="nav__brand" href="#inicio" aria-label="Início">GP<span>.</span></a>
 
@@ -41,8 +43,8 @@
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
-        <button class="icon-btn nav__burger" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
-          <span></span><span></span>
+        <button class="icon-btn" id="shuffle" aria-label="Gerar novo fundo" title="Novo fundo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
         </button>
       </div>
     </div>
@@ -51,7 +53,11 @@
   <main id="conteudo">
     <!-- HERO -->
     <section class="hero" id="inicio">
-      <div class="container">
+      <div class="container hero__inner">
+        <div class="hero__photo reveal">
+          <img src="assets/foto-perfil.webp" alt="Foto de Gustavo Padovan Ferreira" width="640" height="640">
+        </div>
+        <div class="hero__text glass glass--panel">
         <p class="eyebrow reveal">Engenharia Química · EEL-USP</p>
         <h1 class="hero__title reveal">Gustavo Padovan<br><em>Ferreira</em></h1>
         <p class="hero__lead reveal">
@@ -60,15 +66,15 @@
         </p>
         <div class="hero__cta reveal">
           <a class="btn btn--primary" href="#experiencia">Ver projetos</a>
-          <a class="btn btn--ghost" href="#contato">Entrar em contato</a>
+          <a class="btn btn--glass" href="assets/CV-Gustavo-Padovan.pdf" download>Baixar currículo ↓</a>
         </div>
         <ul class="hero__facts reveal" aria-label="Destaques">
           <li><strong>2</strong><span>bolsas FAPESP</span></li>
           <li><strong>3</strong><span>congressos em 2026</span></li>
           <li><strong>4 meses</strong><span>na UBC, Canadá</span></li>
         </ul>
+        </div>
       </div>
-      <div class="hero__glow" aria-hidden="true"></div>
     </section>
 
     <!-- SOBRE -->
@@ -77,8 +83,12 @@
         <header class="section__head reveal">
           <p class="eyebrow">01 — Sobre</p>
           <h2>Da bancada ao processo</h2>
+          <figure class="photo-card glass">
+            <img src="assets/foto-canada.webp" alt="Gustavo em um lago cercado por pinheiros na Colúmbia Britânica" width="640" height="641" loading="lazy">
+            <figcaption>Colúmbia Britânica, Canadá · 2026</figcaption>
+          </figure>
         </header>
-        <div class="prose reveal">
+        <div class="prose glass glass--panel reveal">
           <p>
             Sou estudante de Engenharia Química na Escola de Engenharia de Lorena (USP).
             Desde 2025 faço pesquisa em biorrefinaria e materiais sustentáveis,
@@ -96,7 +106,7 @@
       </div>
 
       <div class="container">
-        <ol class="timeline" aria-label="Trajetória">
+        <ol class="timeline glass glass--panel" aria-label="Trajetória">
           <li class="reveal"><time>2023</time><h3>Engenharia Química</h3><p>Ingresso na EEL-USP, em Lorena.</p></li>
           <li class="reveal"><time>2025</time><h3>Iniciação Científica</h3><p>Pesquisa com bolsa FAPESP na EEL-USP.</p></li>
           <li class="reveal"><time>2026</time><h3>Congressos e UBC</h3><p>3 trabalhos apresentados e 4 meses em Vancouver.</p></li>
@@ -106,7 +116,7 @@
     </section>
 
     <!-- EXPERIÊNCIA / PROJETOS -->
-    <section class="section section--alt" id="experiencia">
+    <section class="section" id="experiencia">
       <div class="container">
         <header class="section__head reveal">
           <p class="eyebrow">02 — Experiência</p>
@@ -114,21 +124,21 @@
         </header>
 
         <div class="cards">
-          <article class="card reveal">
+          <article class="card glass reveal">
             <div class="card__meta"><span>ago – dez 2026</span><span class="tag">Vancouver</span></div>
             <h3>Estágio de pesquisa na UBC</h3>
             <p>Bolsa BEPE/FAPESP no grupo BiCMat (Bioproducts Institute). Caracterização estrutural e térmica de materiais, com apresentações de resultados em inglês.</p>
             <ul class="chips"><li>BET</li><li>DSC</li><li>MEV</li><li>Micro-CT</li><li>C-Therm</li></ul>
           </article>
 
-          <article class="card reveal">
+          <article class="card glass reveal">
             <div class="card__meta"><span>2025 – atual</span><span class="tag">Lorena</span></div>
             <h3>Iniciação Científica FAPESP</h3>
             <p>Pesquisa em materiais sustentáveis a partir de resíduos de biorrefinaria: planejamento de experimentos, otimização de formulações e caracterização.</p>
             <ul class="chips"><li>DOE</li><li>Statistica</li><li>Caracterização</li></ul>
           </article>
 
-          <article class="card reveal">
+          <article class="card glass reveal">
             <div class="card__meta"><span>Em andamento</span><span class="tag">Inovação</span></div>
             <h3>Artigo e pedido de patente</h3>
             <p>Artigo científico em redação e pedido de patente em elaboração, ambos a partir dos resultados da IC.</p>
@@ -137,7 +147,7 @@
         </div>
 
         <h3 class="subhead reveal">Produção científica</h3>
-        <ul class="pubs">
+        <ul class="pubs glass glass--panel">
           <li class="reveal">
             <span class="pubs__year">2026</span>
             <div><strong>Materiais sustentáveis de base renovável</strong><small>XVI COBEQ-IC · UNICAMP, Campinas · jul 2026</small></div>
@@ -165,7 +175,7 @@
           <h2>O que eu trago</h2>
         </header>
 
-        <div class="skills">
+        <div class="skills glass">
           <div class="skill reveal">
             <h3>Experimentos e dados</h3>
             <ul><li>Planejamento de experimentos (DOE)</li><li>Box-Behnken</li><li>Análise estatística (Statistica)</li></ul>
@@ -187,8 +197,8 @@
     </section>
 
     <!-- CONTATO -->
-    <section class="section section--alt" id="contato">
-      <div class="container contact reveal">
+    <section class="section" id="contato">
+      <div class="container"><div class="contact glass glass--panel reveal">
         <p class="eyebrow">04 — Contato</p>
         <h2>Vamos conversar?</h2>
         <p class="contact__lead">Aberto a oportunidades de estágio para 2027, de preferência no Vale do Paraíba ou em formato híbrido.</p>
@@ -204,15 +214,15 @@
         <ul class="socials">
           <li><a href="https://www.linkedin.com/in/gustavo-padovan-ferreira-652918322" target="_blank" rel="noopener">LinkedIn ↗</a></li>
           <li><a href="https://github.com/0padovan" target="_blank" rel="noopener">GitHub ↗</a></li>
-          <li><a href="assets/CV-Gustavo-Padovan.pdf" target="_blank" rel="noopener">Currículo (PDF) ↗</a></li>
+          <li><a href="assets/CV-Gustavo-Padovan.pdf" download>Currículo (PDF) ↓</a></li>
         </ul>
-      </div>
+      </div></div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer glass">
     <div class="container footer__inner">
-      <p>© <span id="year">2026</span> Gustavo Padovan Ferreira</p>
+      <p>© <span id="year">2026</span> Gustavo Padovan Ferreira · <span class="updated">Atualizado em <time id="updated" datetime="2026-12-02">dezembro de 2026</time></span></p>
       <a href="#inicio">Voltar ao topo ↑</a>
     </div>
   </footer>
