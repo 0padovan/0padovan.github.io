@@ -102,8 +102,10 @@ if (depth && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   let mx = 0, my = 0, queued = false;
   const paint = () => {
     queued = false;
-    const p = Math.min(Math.max(scrollY / (innerHeight * 0.8), 0), 1);
-    const k = innerWidth < 640 ? 0.7 : 1;
+    // progresso de 0 a 1 enquanto a foto sai da tela (no celular isso acontece com pouca rolagem)
+    const r = depth.getBoundingClientRect();
+    const p = Math.min(Math.max(scrollY / (r.bottom + scrollY), 0), 1);
+    const k = 1;
     // cenário: desce e aproxima; pessoa: sobe e cresce um pouco (efeito "dolly")
     depth.style.setProperty('--bx', `${(-mx * 12 * k).toFixed(1)}px`);
     depth.style.setProperty('--by', `${((p * 60 - my * 10) * k).toFixed(1)}px`);

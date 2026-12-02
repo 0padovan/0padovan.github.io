@@ -485,3 +485,10 @@ p { margin: 0; }
 .snap:nth-child(2n) { --bob: 7.5s; animation-delay: -2s; }
 .snap:nth-child(3n) { --bob: 5.2s; animation-delay: -3.5s; }
 .snap { transition: box-shadow .3s, scale .4s var(--ease); }
+
+/* "respiração" contínua do retrato: o cenário e a pessoa flutuam devagar em sentidos opostos,
+   então há movimento mesmo sem rolar (essencial no celular, que não tem mouse) */
+.portrait__scene img { animation: scene-drift 9s ease-in-out infinite alternate; }
+.portrait__person img { animation: person-drift 9s ease-in-out infinite alternate; }
+@keyframes scene-drift { from { translate: -6px 4px; } to { translate: 6px -4px; } }
+@keyframes person-drift { from { translate: 3px -2px; } to { translate: -3px 2px; } }
