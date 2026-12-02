@@ -5,8 +5,9 @@
   --base: #e9eef2;
   --text: #11161b;
   --muted: #4a535c;
-  --accent: #0f766e;
+  --accent: #1c2d5a;          /* azul-marinho do tecido */
   --accent-ink: #ffffff;
+  --accent-halo: 0 0 1px rgba(255, 255, 255, .9), 0 0 10px rgba(255, 255, 255, .75);
 
   --glass-bg: rgba(255, 255, 255, .42);
   --glass-bg-strong: rgba(255, 255, 255, .62);
@@ -29,8 +30,9 @@
   --base: #070a10;
   --text: #eef2f4;
   --muted: #a5afb7;
-  --accent: #5eead4;
-  --accent-ink: #052421;
+  --accent: #b9cbff;          /* o "contrário" do marinho: azul-gelo */
+  --accent-ink: #14213f;
+  --accent-halo: 0 0 1px rgba(10, 16, 34, .9), 0 0 12px rgba(10, 16, 34, .8);
 
   --glass-bg: rgba(12, 16, 22, .5);
   --glass-bg-strong: rgba(30, 36, 44, .6);
@@ -67,6 +69,7 @@ p { margin: 0; }
 .skip { position: absolute; left: -999px; top: 8px; z-index: 100; padding: 8px 14px; background: var(--accent); color: var(--accent-ink); border-radius: 8px; }
 .skip:focus { left: 8px; }
 
+.eyebrow, .hero__title em, .timeline time, .nav__brand span { text-shadow: var(--accent-halo); }
 .eyebrow { font-size: .76rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
 
 /* ==========================================================
@@ -86,6 +89,7 @@ p { margin: 0; }
   animation: drift var(--d) ease-in-out infinite alternate, morph calc(var(--d) * .7) ease-in-out infinite alternate;
   animation-delay: var(--delay);
   transition: left 1.6s var(--ease), top 1.6s var(--ease), width 1.6s var(--ease), opacity .6s;
+  filter: blur(14px);   /* fundo levemente desfocado (o vidro usa 22px) */
   will-change: transform;
 }
 @keyframes drift {
@@ -322,6 +326,74 @@ p { margin: 0; }
   transition: border-color .2s, color .2s, transform .25s var(--ease);
 }
 .socials a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+/* ==========================================================
+   Sobre mim — histórias + colagem em parallax
+   ========================================================== */
+.story { display: grid; gap: 28px; align-items: center; margin-bottom: 56px; }
+.story:last-child { margin-bottom: 0; }
+@media (min-width: 900px) {
+  .story { grid-template-columns: 1fr 1fr; gap: 48px; margin-bottom: 96px; }
+  .story--reverse .story__text { order: 2; }
+}
+.story__lead { font: 400 clamp(1.3rem, 3vw, 1.7rem)/1.35 var(--font-serif); color: var(--text); margin-bottom: 16px; }
+.story__text > p:not(.story__lead):not(.eyebrow) { color: var(--muted); }
+.story__title { font-family: var(--font-serif); font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 12px; }
+
+.likes { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.likes li {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
+  border-radius: 999px; border: 1px solid var(--glass-border); background: var(--glass-bg-strong);
+  font-size: .9rem; font-weight: 500; transition: transform .3s var(--ease);
+}
+.likes li:hover { transform: translateY(-3px) rotate(-2deg); }
+
+.lessons { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; counter-reset: l; }
+.lessons li {
+  counter-increment: l; display: grid; grid-template-columns: auto 1fr; column-gap: 14px;
+  padding: 14px 16px; border-radius: 16px; background: var(--glass-bg); border: 1px solid var(--line);
+}
+.lessons li::before { content: "0" counter(l); grid-row: span 2; font: 600 .8rem var(--font-sans); color: var(--accent); text-shadow: var(--accent-halo); padding-top: 3px; }
+.lessons strong { font-weight: 600; }
+.lessons span { color: var(--muted); font-size: .92rem; }
+@media (min-width: 560px) { .lessons { grid-template-columns: 1fr 1fr; } }
+
+/* Colagem: "recortes" de foto com moldura de vidro, levemente girados.
+   O JS desloca cada um em Y conforme a rolagem (data-speed). */
+.collage { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.snap {
+  margin: 0; padding: 6px; border-radius: 18px;
+  background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(14px) saturate(170%); backdrop-filter: blur(14px) saturate(170%);
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 12px 30px rgba(10, 20, 40, .22);
+  transform: translate3d(0, var(--py, 0px), 0) rotate(var(--r, 0deg));
+  transition: box-shadow .3s;
+  will-change: transform;
+}
+.snap img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+.snap:hover { z-index: 5; box-shadow: inset 0 1px 0 var(--glass-edge), 0 18px 40px rgba(10, 20, 40, .32); }
+
+/* vida: 4 fotos em leque */
+.collage--life .snap { aspect-ratio: 4 / 5; }
+.collage--life .snap:nth-child(1) { grid-column: 1 / 4; }
+.collage--life .snap:nth-child(2) { grid-column: 4 / 7; margin-top: 32px; }
+.collage--life .snap:nth-child(3) { grid-column: 1 / 4; margin-top: -24px; }
+.collage--life .snap:nth-child(4) { grid-column: 4 / 7; }
+
+/* hóquei: 6 fotos */
+.collage--hockey .snap { aspect-ratio: 4 / 5; }
+.collage--hockey .snap:nth-child(1) { grid-column: 1 / 4; }
+.collage--hockey .snap:nth-child(2) { grid-column: 4 / 7; aspect-ratio: 1; margin-top: 28px; }
+.collage--hockey .snap:nth-child(3) { grid-column: 1 / 3; margin-top: -10px; }
+.collage--hockey .snap:nth-child(4) { grid-column: 3 / 5; margin-top: 18px; }
+.collage--hockey .snap:nth-child(5) { grid-column: 5 / 7; margin-top: -6px; }
+.collage--hockey .snap--wide { grid-column: 1 / 7; aspect-ratio: 16 / 7; }
+
+@media (min-width: 900px) {
+  .collage { gap: 14px; }
+  .collage--life .snap:nth-child(2) { margin-top: 64px; }
+  .collage--life .snap:nth-child(3) { margin-top: -48px; }
+}
 
 /* Rodapé */
 .footer { margin: 0 10px 10px; padding: 20px 0; font-size: .86rem; color: var(--muted); border-radius: 22px; }

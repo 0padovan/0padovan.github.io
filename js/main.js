@@ -65,6 +65,29 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   }, { passive: true });
 }
 
+/* ---------- Colagem em parallax (Sobre mim) ----------
+   Cada foto anda em Y numa velocidade própria (data-speed) conforme a rolagem.
+   No celular o efeito é mais suave, e some se o usuário pedir menos movimento. */
+const snaps = $$('.snap[data-speed]');
+if (snaps.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const factor = innerWidth < 640 ? 0.45 : 1;
+    const mid = innerHeight / 2;
+    snaps.forEach((el) => {
+      const r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > innerHeight + 200) return;
+      const offset = (r.top + r.height / 2 - mid) * parseFloat(el.dataset.speed) * factor;
+      el.style.setProperty('--py', `${offset.toFixed(1)}px`);
+    });
+  };
+  const onScrollParallax = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', onScrollParallax, { passive: true });
+  addEventListener('resize', onScrollParallax);
+  update();
+}
+
 /* ---------- Tema claro/escuro ---------- */
 $('#theme-toggle').addEventListener('click', () => {
   const root = document.documentElement;
