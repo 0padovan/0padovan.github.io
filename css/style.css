@@ -218,7 +218,7 @@ p { margin: 0; }
 .hero__photo {
   --pad: 8px; --rb: 22px;
   --ph: 241px;
-  justify-self: start; width: 236px; margin-top: 12px; aspect-ratio: 4 / 5; padding: var(--pad);
+  justify-self: center; width: 236px; margin-top: 12px; aspect-ratio: 4 / 5; padding: var(--pad);
   border-radius: 999px 999px calc(var(--rb) + var(--pad)) calc(var(--rb) + var(--pad));
   background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
   -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
