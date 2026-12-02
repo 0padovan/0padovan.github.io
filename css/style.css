@@ -221,34 +221,6 @@ p { margin: 0; }
   .timeline li::before { top: 0; }
 }
 
-/* Fluxograma de processo */
-.flow {
-  margin: 0 0 28px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius);
-  background: var(--surface);
-}
-.flow figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 600 1.2rem var(--font-serif); margin-bottom: 24px; }
-.flow__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: s; }
-.flow__steps li {
-  position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: baseline;
-  padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg);
-  transition: border-color .25s, transform .25s var(--ease);
-}
-.flow__steps li:hover { border-color: var(--accent); transform: translateY(-2px); }
-.flow__steps li:not(:last-child)::after {
-  content: "↓"; position: absolute; left: 50%; bottom: -15px; transform: translateX(-50%);
-  font-size: .9rem; color: var(--accent); background: var(--surface); padding: 0 6px; line-height: 1;
-}
-.flow__n { grid-row: span 2; font: 600 .78rem var(--font-sans); color: var(--accent); }
-.flow__steps strong { font-weight: 600; }
-.flow__steps small { color: var(--muted); font-size: .85rem; line-height: 1.4; }
-.flow__steps .is-product { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
-@media (min-width: 900px) {
-  .flow__steps { grid-template-columns: repeat(5, 1fr); gap: 20px; }
-  .flow__steps li { grid-template-columns: 1fr; row-gap: 4px; }
-  .flow__n { grid-row: auto; }
-  .flow__steps li:not(:last-child)::after { content: "→"; left: auto; right: -17px; bottom: auto; top: 50%; transform: translateY(-50%); padding: 2px 0; }
-}
-
 /* Produção científica */
 .subhead { margin: 56px 0 16px; font-family: var(--font-serif); font-size: 1.4rem; }
 .pubs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
