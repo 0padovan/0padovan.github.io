@@ -68,18 +68,25 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 /* ---------- Colagem em parallax (Sobre mim) ----------
    Cada foto anda em Y numa velocidade própria (data-speed) conforme a rolagem.
    No celular o efeito é mais suave, e some se o usuário pedir menos movimento. */
-const snaps = $$('.snap[data-speed]');
+const snaps = $$('[data-speed]');
 if (snaps.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   let ticking = false;
   const update = () => {
     ticking = false;
-    const factor = innerWidth < 640 ? 0.45 : 1;
+    const factor = innerWidth < 640 ? 0.8 : 1.7;
     const mid = innerHeight / 2;
-    snaps.forEach((el) => {
+    snaps.forEach((el, i) => {
       const r = el.parentElement.getBoundingClientRect();
       if (r.bottom < -200 || r.top > innerHeight + 200) return;
-      const offset = (r.top + r.height / 2 - mid) * parseFloat(el.dataset.speed) * factor;
+      const dist = r.top + r.height / 2 - mid;
+      const speed = parseFloat(el.dataset.speed);
+      const offset = dist * speed * factor;
+      // além de subir/descer, cada foto balança para o lado e gira um pouco
+      const side = (i % 2 ? 1 : -1) * dist * 0.03 * factor;
+      const turn = dist * speed * 0.025;
       el.style.setProperty('--py', `${offset.toFixed(1)}px`);
+      el.style.setProperty('--px', `${side.toFixed(1)}px`);
+      el.style.setProperty('--pr', `${turn.toFixed(2)}deg`);
     });
   };
   const onScrollParallax = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };

@@ -395,12 +395,13 @@ p { margin: 0; }
   background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
   -webkit-backdrop-filter: blur(14px) saturate(170%); backdrop-filter: blur(14px) saturate(170%);
   box-shadow: inset 0 1px 0 var(--glass-edge), 0 12px 30px rgba(10, 20, 40, .22);
-  transform: translate3d(0, var(--py, 0px), 0) rotate(var(--r, 0deg));
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(calc(var(--r, 0deg) + var(--pr, 0deg)));
+  animation: bob var(--bob, 6s) ease-in-out infinite alternate;
   transition: box-shadow .3s;
   will-change: transform;
 }
 .snap img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
-.snap:hover { z-index: 5; box-shadow: inset 0 1px 0 var(--glass-edge), 0 18px 40px rgba(10, 20, 40, .32); }
+.snap:hover { scale: 1.06; z-index: 5; box-shadow: inset 0 1px 0 var(--glass-edge), 0 18px 40px rgba(10, 20, 40, .32); }
 
 /* vida: 4 fotos em leque */
 .collage--life .snap { aspect-ratio: 4 / 5; }
@@ -445,3 +446,10 @@ p { margin: 0; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* flutuação contínua e suave das fotos (soma-se ao parallax) */
+@keyframes bob { from { translate: 0 0; rotate: -1deg; } to { translate: 0 -10px; rotate: 1.2deg; } }
+.snap:nth-child(2n) { --bob: 7.5s; animation-delay: -2s; }
+.snap:nth-child(3n) { --bob: 5.2s; animation-delay: -3.5s; }
+.snap { transition: box-shadow .3s, scale .4s var(--ease); }
+.photo-card { translate: 0 var(--py, 0px); }
