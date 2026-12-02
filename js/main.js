@@ -1,5 +1,24 @@
 document.documentElement.classList.add('js');
 
+/* ---------- Ao abrir/atualizar, sempre começar pela apresentação ----------
+   Sem isso, o navegador volta para a última posição ou para o #ancora do endereço. */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+window.scrollTo(0, 0);
+addEventListener('pageshow', () => window.scrollTo(0, 0));
+
+/* Links internos (#secao) rolam até a seção sem gravar o #secao no endereço */
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const id = a.getAttribute('href').slice(1);
+  const target = id ? document.getElementById(id) : null;
+  if (!target && id) return;
+  e.preventDefault();
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  else window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const rand = (a, b) => a + Math.random() * (b - a);
