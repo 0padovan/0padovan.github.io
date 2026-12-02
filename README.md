@@ -17,3 +17,9 @@ e abrir http://localhost:5500
 
 ## Publicar
 Qualquer `git push` na branch `main` atualiza o site em alguns minutos.
+
+## Currículo
+O PDF publicado (`assets/CV-Gustavo-Padovan.pdf`) é gerado a partir de `cv-fonte/cv.html` (versão sem detalhes técnicos da IC). Depois de editar o HTML, no PowerShell:
+```
+& "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" --headless=new --no-pdf-header-footer "--print-to-pdf=$PWD\assets\CV-Gustavo-Padovan.pdf" "$PWD\cv-fonte\cv.html"
+```
