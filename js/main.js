@@ -95,6 +95,32 @@ if (snaps.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   update();
 }
 
+/* ---------- Foto do hero em camadas (efeito 3D) ----------
+   Ao rolar, o cenário desce e a pessoa sobe; com o mouse, as camadas se movem em sentidos opostos. */
+const depth = $('#depth');
+if (depth && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let mx = 0, my = 0, queued = false;
+  const paint = () => {
+    queued = false;
+    const p = Math.min(Math.max(scrollY / innerHeight, 0), 1.2);
+    const k = innerWidth < 640 ? 0.6 : 1;
+    depth.style.setProperty('--bx', `${(-mx * 10 * k).toFixed(1)}px`);
+    depth.style.setProperty('--by', `${((p * 50 - my * 12) * k).toFixed(1)}px`);
+    depth.style.setProperty('--fx', `${(mx * 8 * k).toFixed(1)}px`);
+    depth.style.setProperty('--fy', `${((p * 8 + Math.max(my, 0) * 5) * k).toFixed(1)}px`);
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  addEventListener('scroll', queue, { passive: true });
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    addEventListener('pointermove', (e) => {
+      mx = (e.clientX / innerWidth) * 2 - 1;
+      my = (e.clientY / innerHeight) * 2 - 1;
+      queue();
+    }, { passive: true });
+  }
+  paint();
+}
+
 /* ---------- Tema claro/escuro ---------- */
 $('#theme-toggle').addEventListener('click', () => {
   const root = document.documentElement;

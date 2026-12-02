@@ -214,12 +214,32 @@ p { margin: 0; }
 .hero { min-height: 100svh; display: flex; align-items: center; padding: calc(var(--nav-h) + 32px) 0 56px; }
 .hero__inner { display: grid; gap: 24px; align-items: center; }
 .hero__photo {
-  justify-self: start; width: 132px; aspect-ratio: 1; border-radius: 50%; padding: 6px;
+  justify-self: start; width: 170px; margin-top: 18px; aspect-ratio: 1; border-radius: 50%; padding: 6px;
   background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
   -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
   box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-shadow);
 }
-.hero__photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+/* Foto em camadas: cenário (dentro do círculo) + recorte da pessoa, que "sai" pela borda de cima.
+   O JS move as duas camadas em velocidades diferentes (rolagem e mouse), criando profundidade. */
+.depth { position: relative; width: 100%; height: 100%; }
+.depth__bg { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
+.depth__bg img {
+  width: 100%; height: 100%; object-fit: cover;
+  transform: translate3d(var(--bx, 0px), var(--by, 0px), 0) scale(1.35);
+  filter: blur(1.5px) saturate(1.05);
+  will-change: transform;
+}
+.depth__fg {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transform: translate3d(var(--fx, 0px), var(--fy, 0px), 0) scale(1.14);
+  transform-origin: 50% 100%;
+  /* visível dentro do círculo + na metade de cima (a cabeça passa por cima da borda) */
+  -webkit-mask: radial-gradient(circle closest-side at 50% 50%, #000 99%, transparent 100%), linear-gradient(#000 0 0) top / 100% 50% no-repeat;
+          mask: radial-gradient(circle closest-side at 50% 50%, #000 99%, transparent 100%), linear-gradient(#000 0 0) top / 100% 50% no-repeat;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .28));
+  will-change: transform;
+  pointer-events: none;
+}
 .hero__title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.6rem, 9vw, 5.6rem); line-height: 1; letter-spacing: -.02em; }
 .hero__title em { font-style: italic; color: var(--accent); }
 .hero__lead { margin-top: 20px; max-width: 36ch; font-size: clamp(1.05rem, 2.2vw, 1.25rem); color: var(--muted); }
